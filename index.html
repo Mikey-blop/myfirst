@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Romantic Valentine 💖</title>
+<style>
+body, html {
+  margin:0;
+  padding:0;
+  height:100%;
+  overflow:hidden;
+  font-family:'Segoe UI',sans-serif;
+  background: linear-gradient(135deg, #ff4d6d, #ffb3c6, #fcd1d1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  animation: gradientShift 15s ease infinite alternate;
+}
+@keyframes gradientShift {
+  0% { background: linear-gradient(135deg, #ff4d6d, #ffb3c6, #fcd1d1); }
+  50% { background: linear-gradient(135deg, #f9a1c1, #ff9eb3, #ff6b6b); }
+  100% { background: linear-gradient(135deg, #ff6b6b, #ffb3c6, #fcd1d1); }
+}
+.section{
+  display:none;
+  height:100vh;
+  width:100vw;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:30px;
+  transition: opacity 0.6s;
+}
+.section.active{display:flex; opacity:1;}
+.card{
+  background: rgba(255,255,255,0.95);
+  padding:50px 40px;
+  border-radius:25px;
+  box-shadow:0 0 40px rgba(255,100,150,0.5);
+  max-width:400px;
+  width:100%;
+  position:relative;
+  animation: cardGlow 2s infinite alternate;
+}
+@keyframes cardGlow {
+  0% { box-shadow:0 0 40px rgba(255,100,150,0.5); }
+  100% { box-shadow:0 0 60px rgba(255,100,150,0.8); }
+}
+h1{color:#e63946;font-size:2rem;margin-bottom:20px;}
+p{color:#555;margin-bottom:30px;}
+button{
+  padding:15px 40px;
+  font-size:1.2rem;
+  border:none;
+  border-radius:40px;
+  cursor:pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  margin:0 10px;
+}
+#yes{background:#e63946;color:white;position:relative;animation: heartbeat 1.2s infinite;}
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+#no{background:#dee2e6;position:absolute;}
+#hint{color:#888;font-size:0.9rem;margin-top:15px;transition: all 0.3s;}
+#meter{margin-top:20px;font-size:1.1rem;color:#e63946;transition: all 0.3s;}
+.heart{
+  position:absolute;
+  font-size:24px;
+  animation:float 5s linear infinite;
+  opacity:0.8;
+  pointer-events:none;
+  transform-origin: center;
+}
+@keyframes float{
+  0% { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity:0; }
+  10% { opacity:1; }
+  50% { transform: translateY(50vh) rotate(180deg) scale(1); }
+  100% { transform: translateY(-10vh) rotate(360deg) scale(0.5); opacity:0; }
+}
+.quote{
+  font-style:italic;
+  color:#e63946;
+  margin:15px 0;
+  font-size:1.1rem;
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: Intro -->
+<div class="section active" id="intro">
+  <div class="card" id="introCard">
+    <h1>Hey… I made something special for you 💌</h1>
+    <p>Click the button below to begin your romantic Valentine journey 💖</p>
+    <button id="startBtn">Start 💕</button>
+  </div>
+</div>
+
+<!-- PAGE 2: Question -->
+<div class="section" id="question">
+  <div class="card" id="questionCard">
+    <h1>Will you be my Valentine? 💖</h1>
+    <div class="buttons">
+      <button id="yes">Yes 💕</button>
+      <button id="no">No 😏</button>
+    </div>
+    <p id="hint">Try clicking No… if you can 😈</p>
+  </div>
+</div>
+
+<!-- PAGE 3: Teasing -->
+<div class="section" id="teasing">
+  <div class="card">
+    <h1>Hmm 🤔</h1>
+    <p>Love Resistance Meter:</p>
+    <p id="meter">100%</p>
+    <p id="teaseText">Keep going… you can do it! 😏</p>
+    <p><button id="continueBtn">Click to Continue</button></p>
+  </div>
+</div>
+
+<!-- PAGE 4: Mini-Games -->
+<div class="section" id="minigames">
+  <div class="card" id="gameCard">
+    <h1 id="gameTitle">Mini-Game 1 of 2: Type the Love Word 💌</h1>
+    <p id="gameDesc">Type the romantic word shown to continue!</p>
+    <p id="gameMeter">0%</p>
+    <button id="gameNextBtn" style="display:none;">Next Game</button>
+  </div>
+</div>
+
+<!-- PAGE 5: Romantic Celebration -->
+<div class="section" id="celebration">
+  <div class="card">
+    <h1>💖 Congratulations! 💖</h1>
+    <p>You’ve completed all the romantic challenges!</p>
+    <div class="quote">“You are my heart, my soul, my everything.”</div>
+    <div class="quote">“In all the world, there is no heart for me like yours.”</div>
+    <div class="quote">“Love is composed of a single soul inhabiting two bodies.”</div>
+    <div class="quote">Happy Valentine’s Day, my love! 💌💘</div>
+  </div>
+</div>
+
+<script>
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// Cursor hearts
+document.addEventListener('mousemove', e => {
+  if(Math.random() < 0.05){
+    const heart = document.createElement('div');
+    heart.className='heart';
+    heart.textContent='💖';
+    heart.style.left=e.clientX+'px';
+    heart.style.top=e.clientY+'px';
+    heart.style.fontSize='14px';
+    document.body.appendChild(heart);
+    setTimeout(()=> heart.remove(),1000);
+  }
+});
+
+// Intro → Question
+document.getElementById('startBtn').addEventListener('click',()=>{ showSection('question'); });
+
+// Question Page
+const noBtn=document.getElementById('no');
+const yesBtn=document.getElementById('yes');
+const hint=document.getElementById('hint');
+let attempts=0;
+noBtn.style.left='220px';
+noBtn.style.top='80px';
+noBtn.addEventListener('mouseenter',()=>{
+  attempts++;
+  const dx=(Math.random()*120)-60;
+  const dy=(Math.random()*80)-40;
+  const rect=noBtn.getBoundingClientRect();
+  let x=rect.left+dx;
+  let y=rect.top+dy;
+  x=Math.max(20,Math.min(window.innerWidth-100,x));
+  y=Math.max(20,Math.min(window.innerHeight-60,y));
+  noBtn.style.left=x+'px';
+  noBtn.style.top=y+'px';
+  yesBtn.style.transform=`scale(${1+attempts*0.05})`;
+  yesBtn.style.boxShadow=`0 0 ${5+attempts*2}px #e63946`;
+  const hints=["Nice try 😏","Almost!","Keep trying 😌","Just click Yes 💖"];
+  hint.style.opacity=0;
+  setTimeout(()=> hint.textContent=hints[attempts%hints.length],200);
+  setTimeout(()=> hint.style.opacity=1,250);
+});
+yesBtn.addEventListener('click',()=>{ showSection('teasing'); });
+
+// Teasing Page
+let meterVal=100;
+const meter=document.getElementById('meter');
+const teaseText=document.getElementById('teaseText');
+const continueBtn=document.getElementById('continueBtn');
+continueBtn.addEventListener('click',()=>{
+  meterVal-=20;
+  if(meterVal<0) meterVal=0;
+  meter.textContent=meterVal+'%';
+  meter.style.color=`rgb(${255-meterVal*2},0,${meterVal*2})`;
+  const teaseMsgs=["You’re doing great 😏","Almost there! 💖","Resistance dropping…","Can’t fight it 😌"];
+  teaseText.style.opacity=0;
+  setTimeout(()=> teaseText.textContent=teaseMsgs[Math.floor(Math.random()*teaseMsgs.length)],200);
+  setTimeout(()=> teaseText.style.opacity=1,250);
+  const card = document.querySelector('#teasing .card');
+  card.style.transform='scale(1.05)';
+  setTimeout(()=> card.style.transform='scale(1)',200);
+  if(meterVal<=0){
+    showSection('minigames');
+    startMiniGames();
+  }
+});
+
+// Mini-Games
+function startMiniGames(){
+  const gameCard = document.getElementById('gameCard');
+  const gameTitle = document.getElementById('gameTitle');
+  const gameDesc = document.getElementById('gameDesc');
+  const gameMeter = document.getElementById('gameMeter');
+  const gameNextBtn = document.getElementById('gameNextBtn');
+
+  let currentGame=0;
+  const totalGames=2;
+
+  function showGame(index){
+    gameNextBtn.style.display='none';
+    gameMeter.textContent='0%';
+    gameCard.querySelectorAll('input, button').forEach(el => { if(el!==gameNextBtn) el.remove(); });
+    if(index===0){ startTypeWord(); gameTitle.textContent='Mini-Game 1 of 2: Type the Love Word 💌'; gameDesc.textContent='Type the romantic word shown to continue!'; }
+    else if(index===1){ startFindHeart(); gameTitle.textContent='Mini-Game 2 of 2: Find the Hidden Heart 🔍'; gameDesc.textContent='Hover and click the heart when it appears!'; }
+  }
+
+  function nextGame(){
+    currentGame++;
+    if(currentGame<totalGames){ showGame(currentGame); }
+    else { showSection('celebration'); }
+  }
+
+  function startTypeWord(){
+    const word='LOVE';
+    const input = document.createElement('input');
+    input.placeholder='Type the word here';
+    input.style.fontSize='1.2rem';
+    input.style.padding='10px';
+    gameCard.appendChild(input);
+    input.focus();
+    input.addEventListener('input',()=>{
+      if(input.value.toUpperCase()===word){ gameMeter.textContent='100%'; input.remove(); gameNextBtn.style.display='inline-block'; }
+    });
+  }
+
+  function startFindHeart(){
+    const grid = document.createElement('div');
+    grid.style.display='grid';
+    grid.style.gridTemplateColumns='repeat(3, 80px)';
+    grid.style.gridGap='10px';
+    const cells = [];
+    for(let i=0;i<9;i++){
+      const cell = document.createElement('div');
+      cell.style.width='80px';
+      cell.style.height='80px';
+      cell.style.display='flex';
+      cell.style.justifyContent='center';
+      cell.style.alignItems='center';
+      cell.style.fontSize='2rem';
+      cell.style.border='2px solid #e63946';
+      cell.style.cursor='pointer';
+      cell.textContent='❌';
+      grid.appendChild(cell);
+      cells.push(cell);
+    }
+    gameCard.appendChild(grid);
+
+    const heartCellIndex=Math.floor(Math.random()*9);
+    const heartCell=cells[heartCellIndex];
+    function flashHeart(){ heartCell.textContent='💖'; setTimeout(()=> heartCell.textContent='❌',1000); }
+    const interval = setInterval(flashHeart, 1200);
+
+    heartCell.addEventListener('click',()=>{
+      clearInterval(interval);
+      gameMeter.textContent='100%';
+      grid.remove();
+      gameNextBtn.style.display='inline-block';
+    });
+  }
+
+  gameNextBtn.addEventListener('click',()=>{ nextGame(); });
+  showGame(currentGame);
+}
+</script>
+</body>
+</html>
